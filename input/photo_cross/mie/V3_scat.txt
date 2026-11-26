@@ -1,0 +1,116 @@
+# Cloud mode 3 (the fixed species V3): the large particles of the middle and lower cloud, 48-56 km.
+#
+#   column 2:  sigma_scat = sigma_Mie x 0.17136   (cm2)
+#
+#   sigma_Mie  the Mie extinction of mode 3 as Crisp (1986) has it (his Table I: refractive index 1.45, a log-normal
+#              distribution of geometric-mean radius 3.65 um and geometric standard deviation 1.30; no absorption at these
+#              wavelengths, so all of it is scattered): 1.041e-06 cm2 at 630 nm, an extinction efficiency of 2.17 over the mean
+#              area (Crisp's Table V has 2.19)
+#   0.17136    the factor that brings the mode's optical depth, with the number densities of Knollenberg & Hunten (1980),
+#              Table 4 (the profile of V3), to the 7.33 of Crisp's Table II at 0.63 um (1.66 + 2.27 + 3.40 between 0.37 and
+#              1.4 bar), the cloud model that the measured solar flux constrains and that the tables of V and V2 are
+#              scaled to. Unscaled, the Table 4 numbers give 43 optical depths, which neither paper supports: Knollenberg
+#              & Hunten's own Table 5 has 16.1, their text and Fig. 16 give a quarter to a half of the Table 4 numbers.
+#              So this is a cross section per particle of Table 4, not the cross section of one particle (docs/adr/0013).
+#
+#   column 3:  the asymmetry factor of the same Mie calculation (0.79-0.83; Crisp's Table V has 0.81-0.83), not the 0.74
+#              that the tables of V and V2 take from Zhang et al. (2012)
+#
+# Made by docs/figures/cloud_particles/make_cloud_modes.py (2026-11-06).
+# wavelength(nm)  sigma_scat(cm2)  g
+130        1.6962E-07 0.834
+135        1.6936E-07 0.834
+140        1.6955E-07 0.834
+145        1.6962E-07 0.833
+150        1.6980E-07 0.833
+155        1.6987E-07 0.833
+160        1.6997E-07 0.832
+165        1.7012E-07 0.832
+170        1.7046E-07 0.832
+175        1.7035E-07 0.831
+180        1.7019E-07 0.831
+185        1.7054E-07 0.830
+190        1.7071E-07 0.830
+195        1.7075E-07 0.830
+200        1.7063E-07 0.829
+205        1.7090E-07 0.829
+210        1.7184E-07 0.828
+215        1.7089E-07 0.828
+220        1.7193E-07 0.828
+225        1.7093E-07 0.828
+230        1.7169E-07 0.828
+235        1.7219E-07 0.827
+240        1.7175E-07 0.826
+245        1.7152E-07 0.826
+250        1.7144E-07 0.827
+255        1.7157E-07 0.826
+257.5      1.7268E-07 0.825
+262.5      1.7276E-07 0.825
+267.5      1.7241E-07 0.825
+272.5      1.7222E-07 0.824
+277.5      1.7221E-07 0.824
+282.5      1.7306E-07 0.823
+287.5      1.7282E-07 0.823
+292.5      1.7254E-07 0.824
+297.5      1.7334E-07 0.822
+302.5      1.7274E-07 0.823
+307.5      1.7343E-07 0.822
+312.5      1.7300E-07 0.822
+317.5      1.7347E-07 0.821
+322.5      1.7342E-07 0.821
+327.5      1.7336E-07 0.821
+332.5      1.7376E-07 0.820
+337.5      1.7372E-07 0.820
+342.5      1.7353E-07 0.821
+347.5      1.7376E-07 0.820
+352.5      1.7413E-07 0.819
+357.5      1.7422E-07 0.819
+362.5      1.7418E-07 0.819
+367.5      1.7435E-07 0.818
+372.5      1.7424E-07 0.818
+377.5      1.7434E-07 0.818
+382.5      1.7441E-07 0.818
+387.5      1.7447E-07 0.818
+392.5      1.7476E-07 0.816
+397.5      1.7476E-07 0.817
+402.5      1.7501E-07 0.816
+410        1.7525E-07 0.815
+420        1.7499E-07 0.816
+430        1.7540E-07 0.814
+440        1.7540E-07 0.815
+450        1.7578E-07 0.813
+460        1.7557E-07 0.814
+470        1.7606E-07 0.812
+480        1.7637E-07 0.811
+490        1.7635E-07 0.811
+500        1.7644E-07 0.811
+510        1.7662E-07 0.810
+520        1.7679E-07 0.809
+530        1.7705E-07 0.808
+540        1.7713E-07 0.808
+550        1.7721E-07 0.808
+560        1.7727E-07 0.808
+570        1.7755E-07 0.807
+580        1.7786E-07 0.806
+590        1.7779E-07 0.806
+600        1.7802E-07 0.805
+610        1.7803E-07 0.805
+620        1.7835E-07 0.804
+630        1.7832E-07 0.804
+640        1.7865E-07 0.803
+650        1.7870E-07 0.803
+660        1.7880E-07 0.802
+670        1.7915E-07 0.801
+680        1.7919E-07 0.801
+690        1.7917E-07 0.801
+700        1.7933E-07 0.801
+710        1.7967E-07 0.799
+720        1.7995E-07 0.798
+730        1.8011E-07 0.798
+740        1.8029E-07 0.797
+750        1.8039E-07 0.796
+760        1.8057E-07 0.796
+770        1.8069E-07 0.795
+780        1.8085E-07 0.795
+790        1.8096E-07 0.795
+800        1.8120E-07 0.794

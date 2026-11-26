@@ -1,0 +1,84 @@
+# ==============================================================================
+# Special reactions: rate-law post-processing applied AFTER the generic two-/
+# three-body Arrhenius pass (see Update_RCOEF_Special in src/update_rcoef.c).
+# Each row selects a calculation FORM for one reaction and supplies its
+# parameters. Reactions and species are referenced BY NAME; the loader strips
+# whitespace and [ ] brackets before matching against Nominal-network.txt /
+# species_names.txt. The same file format is used by the 3-D model (OASIS).
+#
+# Columns are '|'-delimited; empty cells are unused by that form. Lines starting
+# with '#' and blank lines are ignored. Two optional trailing columns, c and d,
+# carry the extra parameters of TROE (SNAPE only: a six-column row is the OASIS
+# format, and OASIS does not know the TROE and CO_OH_JW06 forms).
+#
+# >>> EVALUATION ORDER = FILE ORDER. A row may read a k another row writes, so
+# >>> ordering matters. Specifically: every LINDEMANN(third_body=M) used as a
+# >>> REVERSE_EQ 'ref' must precede that REVERSE_EQ, and PRESCALE_M must precede
+# >>> CUSTOM_CL2 (which reads the rate it writes). Keep the section order below.
+#
+# FORMS:
+#   LINDEMANN   k = k0*kinf/(k0*[TB] + kinf),  kinf = Ainf*T^Binf*exp(-Cinf/T)
+#               [TB] = concentration of 'third_body' (M = total number density)
+#   REVERSE_EQ  k = k[ref] / k[target]   (k[target] initially = equilibrium const)
+#   CUSTOM_CL2  k = a*(b/T + conc_M)*k[ref]   (k[ref] = the PRESCALE_M third-order coefficient of
+#               COCl + O2 + M, so k = a * k_inf(COCl + O2) * (1 + b/(T M)): a is Ohta's (1983,
+#               Bull. Chem. Soc. Jpn. 56, 869) ratio k(ClCO + Cl2)/k(ClCO + O2) = 0.0645 and b/T
+#               his fall-off density 3.4e18 cm-3 at 300 K. Until 2026-10-19 the row carried
+#               a = 6.45e-12, the misprint of Table 1 of Zhang et al. (2012), giving k ~ 1e-24;
+#               docs/network-stolzenbach2023-log.md, side findings.)
+#   PRESCALE_M  k = k[target] / (a + b*conc_M)
+#   TROE        k = k0*kinf/(k0*[TB] + kinf) * Fc^x,  x = 1/(1 + log10(k0*[TB]/kinf)^2),
+#               Fc = a*exp(-T/b) + c*exp(-T/d); an empty b or d makes its term constant
+#               (JPL's Fc = 0.6: a = 0.6 alone). Target must be a three-body reaction.
+#   CO_OH_JW06  CO + OH -> CO2 + H of Joshi & Wang (2006), eqs 21-30 as the Venus PCM
+#               coded them; a = third-body efficiency relative to He (3.35 for CO2),
+#               [TB] = third_body (M). The target's base coefficient is ignored.
+#
+# form        | target                      | third_body | ref                          | a         | b         [| c | d]
+# ---- Lindemann, third body = total M (formerly the kinf_inds loop, 29) -------------------------------
+LINDEMANN     | Cl + SCl + M -> SCl2 + M     | M          |                              |           |
+LINDEMANN     | ClO + SO2 + M -> Cl + SO3 + M| M          |                              |           |
+LINDEMANN     | O + CO + M -> CO2 + M        | M          |                              |           |
+LINDEMANN     | O + NO + M -> NO2 + M        | M          |                              |           |
+LINDEMANN     | O + NO2 + M -> NO3 + M       | M          |                              |           |
+LINDEMANN     | O + SO + M -> SO2 + M        | M          |                              |           |
+LINDEMANN     | O + SO2 + M -> SO3 + M       | M          |                              |           |
+LINDEMANN     | OH + NO + M -> HNO2 + M      | M          |                              |           |
+LINDEMANN     | OH + NO2 + M -> HNO3 + M     | M          |                              |           |
+LINDEMANN     | OH + OH + M -> H2O2 + M      | M          |                              |           |
+LINDEMANN     | OH + SO2 + M -> HSO3 + M     | M          |                              |           |
+LINDEMANN     | S + S + M -> S2 + M          | M          |                              |           |
+LINDEMANN     | S + S2 + M -> S3 + M         | M          |                              |           |
+LINDEMANN     | S + S3 + M -> S4 + M         | M          |                              |           |
+LINDEMANN     | S + S4 + M -> S5 + M         | M          |                              |           |
+LINDEMANN     | S + S5 + M -> S6 + M         | M          |                              |           |
+LINDEMANN     | S + S6 + M -> S7 + M         | M          |                              |           |
+LINDEMANN     | S + S7 + M -> S8 + M         | M          |                              |           |
+LINDEMANN     | S2 + S2 + M -> S4 + M        | M          |                              |           |
+LINDEMANN     | S2 + S3 + M -> S5 + M        | M          |                              |           |
+LINDEMANN     | S2 + S4 + M -> S6 + M        | M          |                              |           |
+LINDEMANN     | S2 + S5 + M -> S7 + M        | M          |                              |           |
+LINDEMANN     | S2 + S6 + M -> S8 + M        | M          |                              |           |
+LINDEMANN     | S3 + S3 + M -> S6 + M        | M          |                              |           |
+LINDEMANN     | S3 + S4 + M -> S7 + M        | M          |                              |           |
+LINDEMANN     | S3 + S5 + M -> S8 + M        | M          |                              |           |
+LINDEMANN     | S4 + S4 + M -> S8 + M        | M          |                              |           |
+LINDEMANN     | SCl + SCl + M -> S2Cl2 + M   | M          |                              |           |
+LINDEMANN     | SO + SO + M -> S2O2 + M      | M          |                              |           |
+# ---- Special block, preserving the original kernel evaluation order (16) -----------------------------
+REVERSE_EQ    | COCl + CO2 -> CO + Cl + CO2  |            | Cl + CO + CO2 -> COCl + CO2  |           |
+PRESCALE_M    | COCl + O2 + M -> ClCO3 + M   |            |                              | 1.0e17    | 0.05
+CUSTOM_CL2    | COCl + Cl2 -> COCl2 + Cl     |            | COCl + O2 + M -> ClCO3 + M   | 6.45e-2   | 1.03e21
+REVERSE_EQ    | COCl + N2 -> CO + Cl + N2    |            | Cl + CO + N2 -> COCl + N2    |           |
+REVERSE_EQ    | S2 + M -> S + S + M          |            | S + S + M -> S2 + M          |           |
+REVERSE_EQ    | S2O2 + M -> SO + SO + M      |            | SO + SO + M -> S2O2 + M      |           |
+REVERSE_EQ    | S4 + M -> S2 + S2 + M        |            | S2 + S2 + M -> S4 + M        |           |
+REVERSE_EQ    | S6 + M -> S3 + S3 + M        |            | S3 + S3 + M -> S6 + M        |           |
+REVERSE_EQ    | S8 + M -> S4 + S4 + M        |            | S4 + S4 + M -> S8 + M        |           |
+LINDEMANN     | H + O2 + CO2 -> HO2 + CO2    | CO2        |                              |           |
+LINDEMANN     | H + O2 + N2 -> HO2 + N2      | N2         |                              |           |
+LINDEMANN     | O + O + O2 -> O3 + O         | O          |                              |           |
+LINDEMANN     | O + O2 + CO -> O3 + CO       | CO         |                              |           |
+LINDEMANN     | O + O2 + CO2 -> O3 + CO2     | CO2        |                              |           |
+LINDEMANN     | O + O2 + N2 -> O3 + N2       | N2         |                              |           |
+LINDEMANN     | O + O2 + O2 -> O3 + O2       | O2         |                              |           |

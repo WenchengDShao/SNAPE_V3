@@ -1,0 +1,139 @@
+# Solar flux at the top of the model (112 km), erg cm-2 s-1 nm-1, per unit area NORMAL TO THE BEAM,
+# for the full Sun: the flux the dayside receives, before any diurnal averaging. The binary
+# multiplies every photolysis rate by F_DIURNAL = 0.5 (src/headers/Parameters.h) for the day-night
+# average, as VULCAN-Venus multiplies by f_diurnal = 0.5 with this file; the actinic fluxes it
+# writes (out_rad_*.csv) are for the full Sun at the configured slant angle (63 degrees in the shipped
+# configuration since 2026-10-29, 58 before), without that factor.
+#
+# Source: Zhang, Liang, Mills, Belyaev and Yung (2012), Icarus 217, 714, the Caltech/JPL KINETICS
+# model of the Venus middle atmosphere (58-112 km, 45 N): their diurnally averaged solar flux at
+# 112 km, i.e. the solar flux at the Venus orbit divided by 2 ("diurnal average (divided by 2)",
+# note to their Table 1), attenuated by the atmosphere above 112 km, hence zero below 115 nm,
+# Lyman alpha as a triangle through 121.6 nm and nearly nothing from 125 to 160 nm (the far
+# ultraviolet enters SNAPE as the upper-boundary influx of O and CO). The halved values are the
+# file atm/stellar_flux/Venus_topsflux_Xiz2012.txt of VULCAN-Venus (github.com/dai-lk/VULCAN-Venus),
+# which SNAPE shipped unchanged until 2026-10-22. On 2026-10-22 every value was multiplied by 2
+# (exactly, in decimal) so that this file is the full flux and the diurnal factor lives in
+# F_DIURNAL; before, the file held the halved values and F_DIURNAL was 1.0: the same product.
+#
+# Checks (README section 8, 2026-10-22): this file is 1.02-1.04 times the Gueymard (2003) spectrum
+# at 0.72335 AU over 300-800 nm (point samples against a smooth spectrum), and the photolysis
+# rates SNAPE computes at 112 km from it with F_DIURNAL = 0.5 reproduce Zhang's Table 1 at 112 km
+# within 4 % for SO2, SO, SO3, Cl2, ClO, HOCl, COCl2, ClC(O)OO, O3 and H2O2.
+#
+# Format: two columns, wavelength (nm) and flux; '#' lines and blank lines are ignored; the binary
+# interpolates linearly onto its wavelength grid (point samples, zero outside the range) and
+# multiplies by 1e-7 (R_STEL/R_ORBIT)^2 = 1e-7 (W cm-2 nm-1).
+# wl(nm)     flux(erg cm-2 s-1 nm-1)
+9.600E+01 0.0000E+00
+9.725E+01 0.0000E+00
+9.770E+01 0.0000E+00
+9.800E+01 0.0000E+00
+9.910E+01 0.0000E+00
+1.000E+02 0.0000E+00
+1.020E+02 0.0000E+00
+1.026E+02 0.0000E+00
+1.035E+02 0.0000E+00
+1.060E+02 0.0000E+00
+1.110E+02 0.0000E+00
+1.155E+02 4.0780E-07
+1.190E+02 6.3420E-03
+1.210E+02 3.8720E-02
+1.216E+02 1.7630E+00
+1.250E+02 3.2380E-04
+1.300E+02 4.6740E-08
+1.350E+02 1.7652E-08
+1.400E+02 4.4040E-07
+1.450E+02 3.2540E-07
+1.500E+02 2.1400E-06
+1.550E+02 1.1672E-04
+1.600E+02 4.1500E-03
+1.650E+02 8.0380E-02
+1.700E+02 4.8280E-01
+1.750E+02 1.5960E+00
+1.800E+02 3.3160E+00
+1.850E+02 3.6940E+00
+1.900E+02 6.8800E+00
+1.950E+02 1.0158E+01
+2.000E+02 1.3616E+01
+2.050E+02 1.9604E+01
+2.100E+02 4.4240E+01
+2.150E+02 6.5340E+01
+2.200E+02 8.3040E+01
+2.250E+02 1.0270E+02
+2.300E+02 1.0012E+02
+2.350E+02 8.8020E+01
+2.400E+02 9.7240E+01
+2.450E+02 1.1660E+02
+2.500E+02 1.0084E+02
+2.550E+02 9.8240E+01
+2.575E+02 3.4320E+02
+2.625E+02 2.9000E+02
+2.675E+02 5.0200E+02
+2.725E+02 4.0680E+02
+2.775E+02 3.6860E+02
+2.825E+02 4.7820E+02
+2.875E+02 7.0580E+02
+2.925E+02 1.1126E+03
+2.975E+02 1.0182E+03
+3.025E+02 1.0244E+03
+3.075E+02 1.0816E+03
+3.125E+02 1.2546E+03
+3.175E+02 1.2820E+03
+3.225E+02 1.4442E+03
+3.275E+02 1.9330E+03
+3.325E+02 1.9696E+03
+3.375E+02 1.9798E+03
+3.425E+02 1.9828E+03
+3.475E+02 1.9274E+03
+3.525E+02 1.9776E+03
+3.575E+02 1.8996E+03
+3.625E+02 2.0420E+03
+3.675E+02 2.2960E+03
+3.725E+02 2.1600E+03
+3.775E+02 2.1540E+03
+3.825E+02 2.0440E+03
+3.875E+02 2.0980E+03
+3.925E+02 2.1120E+03
+3.975E+02 2.5740E+03
+4.025E+02 3.3000E+03
+4.100E+02 4.6760E+03
+4.200E+02 3.5720E+03
+4.300E+02 3.2440E+03
+4.400E+02 3.6400E+03
+4.500E+02 4.0020E+03
+4.600E+02 4.0260E+03
+4.700E+02 3.9820E+03
+4.800E+02 3.9640E+03
+4.900E+02 3.8120E+03
+5.000E+02 3.8060E+03
+5.100E+02 3.7400E+03
+5.200E+02 3.5780E+03
+5.300E+02 3.7000E+03
+5.400E+02 3.6320E+03
+5.500E+02 3.6080E+03
+5.600E+02 3.5300E+03
+5.700E+02 3.5640E+03
+5.800E+02 3.6120E+03
+5.900E+02 3.5240E+03
+6.000E+02 3.4660E+03
+6.100E+02 3.3960E+03
+6.200E+02 3.2900E+03
+6.300E+02 3.2500E+03
+6.400E+02 3.2000E+03
+6.500E+02 3.0600E+03
+6.600E+02 3.0320E+03
+6.700E+02 3.0500E+03
+6.800E+02 3.0000E+03
+6.900E+02 2.8940E+03
+7.000E+02 2.8700E+03
+7.100E+02 2.7580E+03
+7.200E+02 2.6760E+03
+7.300E+02 2.6300E+03
+7.400E+02 2.5420E+03
+7.500E+02 2.5080E+03
+7.600E+02 2.4440E+03
+7.700E+02 2.3560E+03
+7.800E+02 2.3300E+03
+7.900E+02 2.2820E+03
+8.000E+02 2.2240E+03

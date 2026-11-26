@@ -1,0 +1,12 @@
+# Since 2026-11-24 (the user's decision, README section 8): SO2 19 ppm. It was 15 ppm from 2026-11-20
+# (cases/jpl_default/so2_15ppm/BC_bottom_vmr.txt) and 12 ppm before (cases/jpl_default/ice_12ppm/BC_bottom_vmr.txt).
+# Fixed mixing ratios at the bottom boundary
+NO      5.5E-9 
+CO2     0.965
+CO      1.5E-5
+SO2     19E-6
+COS     3E-6
+HCl     4E-7
+H2      1E-5
+H2S     1E-8
+H2O     2.7E-5

@@ -1,0 +1,40 @@
+# Cloud condensation nuclei of cloud Scheme 1, THE SHIPPED PROFILE SINCE 2026-11-11 (the user's decision, README
+# section 8): the sum of the number densities of the three cloud modes, V + V2 + V3 (the fixed species of
+# input/Stolzenbach2023NeutralChem/restart.csv), one row per model level, so the reader's log interpolation
+# returns the sum itself at every level centre. Written by docs/figures/ccn_cloud_modes/make_ccn_cloud_modes.py.
+# The profile before it is input/cloud_number_density.txt (the OASIS/Dai file, 40-100 km).
+# NOTHING TIES THIS FILE TO THE MODES: a case that changes V, V2 or V3 keeps these nuclei unless it makes its own table.
+# Below the table: the modes end at the cloud base, 46 km; the reader holds the first row below a table, so the
+# model has 16.0 cm-3 from the surface to 46 km (the OASIS/Dai table: 63 cm-3 below 40 km).
+# Above the table: it ends at 100 km, where the OASIS/Dai table ends, and the reader gives no nuclei above a table,
+# so Scheme 1's term is off there (the sum is 0.16-0.93 cm-3 at 102-112 km). DO NOT EXTEND IT WHILE THE ICE LINE IS
+# LISTED: with nuclei there the run does not get past 2.7e5 s (cases/ccn_cloud_modes/to_112km/STOPPED.txt).
+# altitude[km]  number density[cm-3]      (V, V2, V3 in cm-3)
+46     1.597500e+01   # 1.3425e+01 2.5500e+00 0.0000e+00
+48     3.878500e+02   # 2.8460e+02 5.5850e+01 4.7400e+01
+50     3.766000e+02   # 2.6543e+02 4.6400e+01 6.4775e+01
+52     2.047500e+02   # 1.1355e+02 5.0300e+01 4.0900e+01
+54     1.507500e+02   # 7.7125e+01 3.3975e+01 3.9650e+01
+56     1.056000e+02   # 6.3000e+01 2.9800e+01 1.2800e+01
+58     3.127000e+02   # 2.5403e+02 5.8675e+01 0.0000e+00
+60     6.527104e+02   # 5.8429e+02 6.8424e+01 0.0000e+00
+62     5.506859e+02   # 4.9900e+02 5.1691e+01 0.0000e+00
+64     2.782516e+02   # 2.5057e+02 2.7685e+01 0.0000e+00
+66     1.674590e+02   # 1.5816e+02 9.2988e+00 0.0000e+00
+68     8.465396e+01   # 7.3426e+01 1.1228e+01 0.0000e+00
+70     4.764345e+01   # 3.4095e+01 1.3548e+01 0.0000e+00
+72     3.186833e+01   # 2.2822e+01 9.0463e+00 0.0000e+00
+74     2.233815e+01   # 1.6742e+01 5.5964e+00 0.0000e+00
+76     1.621094e+01   # 1.2723e+01 3.4880e+00 0.0000e+00
+78     1.474828e+01   # 1.2206e+01 2.5422e+00 0.0000e+00
+80     1.538292e+01   # 1.3416e+01 1.9673e+00 0.0000e+00
+82     1.629287e+01   # 1.4757e+01 1.5357e+00 0.0000e+00
+84     1.718145e+01   # 1.5989e+01 1.1920e+00 0.0000e+00
+86     1.674012e+01   # 1.5879e+01 8.6126e-01 0.0000e+00
+88     1.135991e+01   # 1.0957e+01 4.0299e-01 0.0000e+00
+90     7.916163e+00   # 7.7249e+00 1.9125e-01 0.0000e+00
+92     5.398444e+00   # 5.3984e+00 0.0000e+00 0.0000e+00
+94     3.773085e+00   # 3.7731e+00 0.0000e+00 0.0000e+00
+96     2.664336e+00   # 2.6643e+00 0.0000e+00 0.0000e+00
+98     1.863354e+00   # 1.8634e+00 0.0000e+00 0.0000e+00
+100    1.311725e+00   # 1.3117e+00 0.0000e+00 0.0000e+00

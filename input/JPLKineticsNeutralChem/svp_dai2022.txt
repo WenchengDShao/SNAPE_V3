@@ -1,0 +1,70 @@
+# ==============================================================================
+# Saturation vapour pressure (SVP) curves of the condensible species of the JPL
+# network, for cloud Scheme 1 (docs/adr/0005): THE SVP FILE OF THE SHIPPED
+# CONFIGURATION since 2026-11-20 ([cloud] svp).
+#
+# An SVP file belongs to a network: every condensation line of the network needs
+# exactly one row and a row for anything else stops the run. This network has
+# eleven lines (the acid, the water, the eight sulfur allotropes S ... S8 and the
+# water's ice line, which the shipped configuration does not list since the
+# afternoon of 2026-11-20 but which needs its row all the same), the Stolzenbach
+# network five, whose files are
+# input/svp_dai2022.txt and input/svp.txt. The acid's, the water's, the S2, the S
+# and the ice rows below are the rows of input/svp_dai2022.txt, digit for digit;
+# the comments there say in full where each comes from.
+#
+# File rules: one row per condensation line, '|'-delimited, '#' lines and blank
+# lines ignored, all six coefficients required. A row is keyed by the vapour of
+# its line, or by its condensed species (the ice line: H2O_s, because the vapour
+# H2O has two lines).
+#
+# FORMS (T in K, p in bar):
+#   LOG10_POLY   log10 p = a + b/(T + c) + d/T^2 + e/T^3 + f/T^4
+#   LN_POLY      ln p = a + b/T + c/T^2 + d/T^3 + e/T^4 + f/T^5
+#   LN_KL        ln p = a - b/e + b*( -1/T + 1/e + c/(d - e)*(1 + ln(e/T) - e/T) )
+#   LN_TPOLY     ln p = a + b/T + c ln T + d T + e/T^2 + f T^2
+#
+# The droplets (Scheme 1): the curves of Dai et al. (2022) and OASIS.
+#   H2SO4  Kulmala & Laaksonen (1990), atm converted to bar in a
+#   H2O    Tabazadeh et al. (1997), mbar converted to bar in a
+# species | form    | a                  | b             | c             | d            | e   | f
+H2SO4     | LN_KL   | 16.27216298652628  | 10156         | 0.38          | 905          | 360 | 0
+H2O       | LN_POLY | 11.54465170601786  | -3505.1578807 | -330918.55082 | 12725068.262 | 0   | 0
+#
+# The sulfur allotropes (since 2026-11-20; each is handled by Scheme 0's term when
+# [cloud] relaxation_species names it, docs/adr/0010; the shipped list names all eight).
+#
+# S: neither Lyons (2008) nor Rimmer et al. (2021) tabulates atomic sulfur. Its equilibrium pressure over condensed
+# sulfur is the JANAF formation constant of S(g) from S(cr, l) (table S-006), fitted over 150-800 K by
+# docs/figures/s_condensation/make_s_svp.py (within 0.012 dex): 1e-54 bar at 237 K (68 km), 1e-13 at 733 K. The
+# S atoms of the model are far above it wherever they are made, so the term is a first-order loss of S atoms at
+# the relaxation rate and the curve hardly matters (docs/s-condensation-log.md).
+S         | LOG10_POLY | 5.831482176        | -13298.56754  | 0             | -393056.0276 | 56698913.97 | -2939748830
+#
+# S2 ... S8: Table 7 of Rimmer et al. (2021, PSJ 2:133, p. 21) as printed, log10 p[bar] = a - b/T. The table
+# reprints Table 1 of Lyons (2008, J. Sulfur Chem. 29, 269), his fits to the measured partial pressure of each
+# allotrope over LIQUID sulfur at 473-673 K (in atm there, 1.3 % apart; both tables checked digit for digit on
+# 2026-11-20, the papers are in Rimmer_2021/ at the repository root). The fits hold above the melting point
+# (392 K) and are EXTRAPOLATED here to the cloud, as Rimmer et al. use them and as the S2 row has been since
+# 2026-11-01. At 240 K they give S2 4e-19, S3 3e-20, S4 6e-20, S5 3e-15, S6 8e-12, S7 1e-12, S8 4e-10 bar.
+# A POTENTIAL IMPROVEMENT, RECORDED AND NOT USED (the user's request of 2026-11-20): Lyons' own estimate below the
+# melting point. He warns that the extrapolation overestimates the pressures there and scales every allotrope by
+# the ratio of the total pressure over orthorhombic sulfur (log10 p[atm] = 8.7832 - 5166/T) to the sum of the seven
+# fits (his eq. 4): 0.39 at 386 K, 0.017 at 300 K, 4.8e-4 at 240 K. The seven rows of that estimate, fitted to the
+# LOG10_POLY form over 150-386 K, are ready in docs/figures/jpl_default/svp_lyons_solid_candidate.txt (a copy of this
+# file with those rows, named by [cloud] svp, tries it without a rebuild; the rows hold above 46 km only). For S2
+# alone, on the Stolzenbach network, the state above 56 km did not depend on which of the two was used
+# (docs/s2-condensation-log.md); for S6, S7 and S8, whose liquid curves are the high ones, that is not known.
+S2        | LOG10_POLY | 7.024              | -6091.2       | 0             | 0            | 0   | 0
+S3        | LOG10_POLY | 6.3428             | -6202.2       | 0             | 0            | 0   | 0
+S4        | LOG10_POLY | 6.0028             | -6047.5       | 0             | 0            | 0   | 0
+S5        | LOG10_POLY | 5.1609             | -4714.8       | 0             | 0            | 0   | 0
+S6        | LOG10_POLY | 4.8039             | -3814.1       | 0             | 0            | 0   | 0
+S7        | LOG10_POLY | 5.2127             | -4113.6       | 0             | 0            | 0   | 0
+S8        | LOG10_POLY | 4.1879             | -3269.1       | 0             | 0            | 0   | 0
+#
+# H2O_s (the ice line [ H2O -> H2O_s ], docs/adr/0011): the sublimation curve of water ice, Murphy & Koop (2005,
+# Q. J. R. Meteorol. Soc. 131, 1539, their eq. 7): ln p[Pa] = 9.550426 - 5723.265/T + 3.53068 ln T - 0.00728332 T,
+# with the Pa -> bar conversion in a (9.550426 - ln 1e5). The H2O row above stays the liquid water's (the
+# droplets' equilibrium pressure, which the ice term's gate compares with).
+H2O_s     | LN_TPOLY | -1.96249946497023 | -5723.265 | 3.53068 | -0.00728332 | 0 | 0

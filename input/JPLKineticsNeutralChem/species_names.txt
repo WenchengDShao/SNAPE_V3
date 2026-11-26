@@ -1,0 +1,89 @@
+# Species of the JPL/Caltech KINETICS network inherited through OASIS (59 gas-phase and droplet species) and,
+# since 2026-11-20, nine condensed species that take no part in the chemistry:
+#   S_l, S2_l, ..., S8_l   the condensed sulfur of each allotrope, the condensed species of the condensation
+#                          lines [ S -> S_l ] ... [ S8 -> S8_l ] (elemental sulfur, solid at cloud temperatures;
+#                          the suffix means condensed), handled by Scheme 0's term when [cloud]
+#                          relaxation_species names the allotrope (docs/adr/0010);
+#   H2O_s                  water ICE, the condensed species of the water vapour's second condensation line
+#                          [ H2O -> H2O_s ], which gets the ice term when relaxation_species names H2O_s
+#                          (docs/adr/0011).
+# The shipped relaxation_species is S S2 S3 S4 S5 S6 S7 S8 H2O_s; 68 variable species.
+# SO2_l is the dissolved SO2 of the OASIS droplets: a species without a line here, so inert.
+# Fixed: N2 (absorber and Rayleigh scatterer), the cloud modes V, V2, V3 (scatterers), Unknown_UV (the unknown
+# UV absorber, docs/adr/0012), M.
+variable species:
+          CO
+         NO3
+         NO2
+         CO2
+          S3
+         COS
+          S2
+          SH
+           H
+         SO2
+          SO
+        COCl
+          Cl
+       COCl2
+         Cl2
+       ClCO3
+          NO
+           S
+         SCl
+        ClS2
+         ClO
+       ClSO2
+          H2
+         HCl
+          OH
+        H2O2
+         HO2
+         H2S
+        HNO3
+          O2
+        HOCl
+          O3
+        O2_1
+           O
+        OSCl
+       S2Cl2
+          S4
+        SCl2
+      SO2Cl2
+         SO3
+         N2O
+         S2O
+         HNO
+         SNO
+        HNO2
+        HSCl
+        HSO3
+           N
+        S2O2
+          S5
+          S6
+          S7
+          S8
+         O_1
+       SO2_l
+       H2SO4
+         H2O
+       H2O_l
+     H2SO4_l
+         S_l
+        S2_l
+        S3_l
+        S4_l
+        S5_l
+        S6_l
+        S7_l
+        S8_l
+       H2O_s
+fixed species:
+          N2
+           V
+          V2
+          V3
+  Unknown_UV
+           M

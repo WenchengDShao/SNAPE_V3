@@ -1,0 +1,17 @@
+# built by `make` and `make test`
+/my_prog
+/tools/build_inputs
+/tools/test_cloud
+/tools/test_column
+/tools/test_config
+/tools/test_radiation
+/tools/test_readers
+/tools/test_ros2
+*.o
+
+# written by a run
+output/
+
+# Python
+__pycache__/
+*.pyc

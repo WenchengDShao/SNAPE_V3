@@ -1,0 +1,39 @@
+# ==============================================================================
+# Saturation vapour pressure (SVP) curves of the condensible species of the JPL
+# network with the acid and the water on Table 7 of Rimmer et al. (2021): the
+# file for cloud Scheme 0 on this network, the counterpart of input/svp.txt (the
+# Stolzenbach network's), and the second SVP file `make test` checks Scheme 0 on.
+# The shipped configuration names svp_dai2022.txt in this directory.
+#
+# One row per condensation line of the network (eleven: the acid, the water, the
+# eight sulfur allotropes and the water's ice line); every line needs exactly one
+# row, and a row for anything else is an error. Lines starting with '#' and blank
+# lines are ignored. Columns are '|'-delimited.
+#
+# FORMS (T in K, p in bar):
+#   LOG10_POLY   log10(p) = a + b/(T + c) + d/T^2 + e/T^3 + f/T^4
+#   LN_TPOLY     ln(p) = a + b/T + c ln T + d T + e/T^2 + f T^2
+#   (LN_POLY and LN_KL: see svp_dai2022.txt)
+#
+# Table 7 of Rimmer et al. (2021, PSJ 2:133), transcribed as printed (see
+# docs/adr/0004 for the known problems of the first two at Venus temperatures):
+#   H2O    log10 p = 6.8543 - 1897.0/(T - 64.848)                   Rimmer et al. (2020)
+#   H2SO4  log10 p = 4.4753 - 3229.0/(T + 7.1192e5) - 3.1723e6/T^2
+#                    + 4.0832e8/T^3 - 2.0321e10/T^4                 Greaves et al. (2020a)
+#   S2 ... S8  log10 p = a - b/T                                    Lyons (2008), over liquid sulfur
+# and, not from that table (see svp_dai2022.txt in this directory for both):
+#   S      the JANAF formation constant of S(g) over S(cr, l), fitted
+#   H2O_s  Murphy & Koop (2005), water ice
+#
+# species | form       | a      | b       | c        | d          | e         | f
+H2O       | LOG10_POLY | 6.8543 | -1897.0 | -64.848  | 0          | 0         | 0
+H2SO4     | LOG10_POLY | 4.4753 | -3229.0 | 7.1192e5 | -3.1723e6  | 4.0832e8  | -2.0321e10
+S         | LOG10_POLY | 5.831482176 | -13298.56754 | 0 | -393056.0276 | 56698913.97 | -2939748830
+S2        | LOG10_POLY | 7.024  | -6091.2 | 0        | 0          | 0         | 0
+S3        | LOG10_POLY | 6.3428 | -6202.2 | 0        | 0          | 0         | 0
+S4        | LOG10_POLY | 6.0028 | -6047.5 | 0        | 0          | 0         | 0
+S5        | LOG10_POLY | 5.1609 | -4714.8 | 0        | 0          | 0         | 0
+S6        | LOG10_POLY | 4.8039 | -3814.1 | 0        | 0          | 0         | 0
+S7        | LOG10_POLY | 5.2127 | -4113.6 | 0        | 0          | 0         | 0
+S8        | LOG10_POLY | 4.1879 | -3269.1 | 0        | 0          | 0         | 0
+H2O_s     | LN_TPOLY | -1.96249946497023 | -5723.265 | 3.53068 | -0.00728332 | 0 | 0

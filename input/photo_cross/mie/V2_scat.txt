@@ -1,0 +1,119 @@
+# Cloud mode 2 (the fixed species V2) of Zhang et al. (2012), Appendix A.1: its extinction per particle, ALL of it scattered.
+#
+#   column 2:  sigma_scat = sigma_ext x 0.85848   (cm2)
+#
+#   sigma_ext  the Mie extinction of the mode (Crisp 1986's equatorial mode 2: n = 1.44, effective radius 1.18 um): the
+#              table that was input/photo_cross/V2/V2_cross.csv until 2026-10-29 (1.170e-7 cm2 at 130 nm, 1.310e-7 at 620 nm).
+#              It is no longer under input/; a copy is kept in
+#              versions/snape_v3/snape_v3.2_h2o_ice/input/photo_cross_vulcan_absorbing/V2/
+#              It is 1.56 times the extinction of ONE particle of that size distribution (a gamma distribution of effective
+#              radius 1.18 um and effective variance 0.07: 8.38e-8 cm2 at 630 nm), so with the factor below this table is
+#              1.34 times it: a cross section per mode-2 particle of the Pioneer Venus size-distribution fits (Knollenberg &
+#              Hunten 1980, Table 4), which the profile of V2 follows up to 66 km (docs/adr/0013).
+#   0.85848    the Crisp 1986 Table II column factor of mode 2 (docs/figures/zhang2012/make_crisp_cloud.py); the file
+#              without this factor is input/Zhang2012Chem/photo_cross/mie/V2_scat.txt
+#
+# Mode 2 has NO absorbed part. The paper puts the unknown UV absorber in mode 1 only, so the single-scattering albedo of
+# this mode is 1 at every wavelength and no absorber table belongs to it. (The extinction of mode 1 is split between
+# V_scat.txt, its scattered part, and ../Unknown_UV/Unknown_UV_cross.csv, its absorbed part: see the header of V_scat.txt.)
+#
+#   column 3:  the asymmetry factor, 0.74, the paper's value at every wavelength
+#
+# Made by docs/figures/zhang2012/make_scattering_cloud.py and make_crisp_cloud.py (records: they no longer run as they are).
+# wavelength(nm)  sigma_scat(cm2)  g
+130        1.0044E-07 0.740
+135        1.0053E-07 0.740
+140        1.0070E-07 0.740
+145        1.0096E-07 0.740
+150        1.0104E-07 0.740
+155        1.0121E-07 0.740
+160        1.0164E-07 0.740
+165        1.0164E-07 0.740
+170        1.0173E-07 0.740
+175        1.0190E-07 0.740
+180        1.0216E-07 0.740
+185        1.0224E-07 0.740
+190        1.0233E-07 0.740
+195        1.0259E-07 0.740
+200        1.0276E-07 0.740
+205        1.0276E-07 0.740
+210        1.0310E-07 0.740
+215        1.0319E-07 0.740
+220        1.0336E-07 0.740
+225        1.0345E-07 0.740
+230        1.0353E-07 0.740
+235        1.0379E-07 0.740
+240        1.0388E-07 0.740
+245        1.0405E-07 0.740
+250        1.0413E-07 0.740
+255        1.0422E-07 0.740
+257.5      1.0439E-07 0.740
+262.5      1.0448E-07 0.740
+267.5      1.0465E-07 0.740
+272.5      1.0491E-07 0.740
+277.5      1.0491E-07 0.740
+282.5      1.0516E-07 0.740
+287.5      1.0508E-07 0.740
+292.5      1.0534E-07 0.740
+297.5      1.0568E-07 0.740
+302.5      1.0551E-07 0.740
+307.5      1.0568E-07 0.740
+312.5      1.0594E-07 0.740
+317.5      1.0602E-07 0.740
+322.5      1.0611E-07 0.740
+327.5      1.0645E-07 0.740
+332.5      1.0619E-07 0.740
+337.5      1.0662E-07 0.740
+342.5      1.0671E-07 0.740
+347.5      1.0688E-07 0.740
+352.5      1.0697E-07 0.740
+357.5      1.0714E-07 0.740
+362.5      1.0722E-07 0.740
+367.5      1.0740E-07 0.740
+372.5      1.0748E-07 0.740
+377.5      1.0783E-07 0.740
+382.5      1.0783E-07 0.740
+387.5      1.0783E-07 0.740
+392.5      1.0800E-07 0.740
+397.5      1.0825E-07 0.740
+402.5      1.0825E-07 0.740
+410        1.0860E-07 0.740
+420        1.0886E-07 0.740
+430        1.0920E-07 0.740
+440        1.0937E-07 0.740
+450        1.0963E-07 0.740
+460        1.0989E-07 0.740
+470        1.1023E-07 0.740
+480        1.1040E-07 0.740
+490        1.1066E-07 0.740
+500        1.1100E-07 0.740
+510        1.1109E-07 0.740
+520        1.1134E-07 0.740
+530        1.1152E-07 0.740
+540        1.1177E-07 0.740
+550        1.1186E-07 0.740
+560        1.1203E-07 0.740
+570        1.1212E-07 0.740
+580        1.1220E-07 0.740
+590        1.1229E-07 0.740
+600        1.1238E-07 0.740
+610        1.1238E-07 0.740
+620        1.1246E-07 0.740
+630        1.1246E-07 0.740
+640        1.1246E-07 0.740
+650        1.1246E-07 0.740
+660        1.1246E-07 0.740
+670        1.1246E-07 0.740
+680        1.1246E-07 0.740
+690        1.1255E-07 0.740
+700        1.1255E-07 0.740
+710        1.1263E-07 0.740
+720        1.1263E-07 0.740
+730        1.1272E-07 0.740
+740        1.1289E-07 0.740
+750        1.1298E-07 0.740
+760        1.1315E-07 0.740
+770        1.1341E-07 0.740
+780        1.1366E-07 0.740
+790        1.1392E-07 0.740
+800        1.1426E-07 0.740

@@ -1,0 +1,6 @@
+# Cross-section index of this directory (docs/adr/0009, 2026-10-29): rows "<species> T1 T2 ..."
+# (integer kelvin, increasing, at least two) name the species whose absorption and dissociation
+# tables come at several temperatures, <species>/<species>_cross_<T>K.csv for each T, interpolated
+# linearly in temperature at each level and clamped to the nearest table beyond the first and the
+# last. A species absent from this file has the single table <species>/<species>_cross.csv.
+# This directory lists no species: every table is the single one (the file is required all the same).
