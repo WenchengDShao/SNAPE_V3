@@ -37,7 +37,14 @@ and other chemical networks that are not part of this repository.
 
 `make test` builds and runs the standalone tests of `tools/`.
 
-## Licence and reference
+## Licence and references
 
 MIT licence (`LICENSE`). The reference of the paper and the DOI of the archive that holds its model output will be
 added here when they are available.
+
+- Dai L., Zhang X., Shao W. D., Bierson C. J., Cui J., 2022, A simple condensation model for the H2SO4-H2O
+  gas-cloud system on Venus, J. Geophys. Res. Planets, 127, e2021JE007060, https://doi.org/10.1029/2021JE007060
+  (the cloud scheme)
+- Dai L., Shao W., Sheng Z., 2024, An investigation into Venusian atmospheric chemistry based on an open-access
+  photochemistry-transport model at 0-112 km, A&A, 689, A55, https://doi.org/10.1051/0004-6361/202450552
+  (the temperature, pressure and eddy diffusion profiles)
