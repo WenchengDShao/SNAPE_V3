@@ -1,7 +1,7 @@
 # SNAPE
 
-SNAPE (Speedy Non-LTE Atmospheric Photochemistry Emulator) is a one-dimensional photochemistry-cloud model of
-the Venus atmosphere, from 0 to 112 km: gas-phase chemistry and photolysis, vertical mixing, and the
+SNAPE (Speedy Non-equilibrium Atmospheric Photochemistry Emulator) is a one-dimensional photochemistry-cloud
+model of the Venus atmosphere, from 0 to 112 km: gas-phase chemistry and photolysis, vertical mixing, and the
 condensation and settling of the H2SO4-H2O cloud droplets, integrated in time until a steady state is reached.
 This repository holds its source code and the configuration used in the paper named below: `config.ini` and,
 in `input/`, the files it reads.
