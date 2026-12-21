@@ -458,7 +458,14 @@ static void paper_kernel( double T, double n_atm, double n1g, double n2g, double
     /* equations 17 and 18 */
     double eta;
     oasis_lSpline(15, (double*)T_eta, (double*)eta_tab, 1, &T, &eta);
-    const double Cc = 1.0 + 2.0*lam2/Dp*(1.257 + 0.4*exp(-1.1*Dp/(2.0*lam2)));
+    /* Since 2026-12-21 the slip correction takes the mean free path of the gas, from its viscosity
+     * (Seinfeld & Pandis 2006, equation 9.6, the one their equation 9.34 is written for), not the
+     * water's of equation 4 (lam2), which the paper's equation 18 leaves open ("the mean free path")
+     * and OASIS took. Written here in its other form, lambda = 2 eta / (rho c), rho = n M / Na,
+     * c = (8 R T / (pi M))^(1/2), so that the test does not repeat the model's expression (the two
+     * differ by k Na / R = 1.0003 with the constants of Table 1: hence the tolerance of the check). */
+    const double lam_gas = 2.0*eta/((n_atm*Matm/Na)*sqrt(8.0*Rg*T/(pi*Matm)));
+    const double Cc = 1.0 + 2.0*lam_gas/Dp*(1.257 + 0.4*exp(-1.1*Dp/(2.0*lam_gas)));
     o->v_stokes = -2.0/9.0*g*rho_p*Dp*Dp/(4.0*eta)*Cc;
     o->Dp = Dp;
     o->rho_d = rho_p;
@@ -945,14 +952,17 @@ static void test_scheme1(const char *svp_file, const char *ccn_file, const char 
             }
             CHECK(close_rel(rho_d, pk.rho_d, 1e-12, 0.0) && close_rel(sig_d, pk.sigma_d, 1e-12, 0.0), "S1 level %d '%s': rho/sigma %.17g %.17g vs transcription %.17g %.17g", l, states[s].name, rho_d, sig_d, pk.rho_d, pk.sigma_d);
             if ( pk.active ) CHECK(rho_d > 0.9 && rho_d < 2.2 && sig_d > 40.0 && sig_d < 100.0, "S1 level %d '%s': droplet properties out of range (%g g cm-3, %g erg cm-2)", l, states[s].name, rho_d, sig_d);
-            CHECK(close_rel(Dp, pk.Dp, 1e-13, 0.0) && close_rel(v, pk.v_stokes, 1e-13, 0.0), "S1 level %d '%s': Dp/v %.17g %.17g vs paper %.17g %.17g", l, states[s].name, Dp, v, pk.Dp, pk.v_stokes);
+            CHECK(close_rel(Dp, pk.Dp, 1e-13, 0.0) && close_rel(v, pk.v_stokes, 1e-3, 0.0), "S1 level %d '%s': Dp/v %.17g %.17g vs paper %.17g %.17g", l, states[s].name, Dp, v, pk.Dp, pk.v_stokes);
             CHECK(close_rel(C[0]*nM[l], pk.factor[0], 1e-10, 0.0) && close_rel(C[1]*nM[l], pk.factor[1], 1e-10, 0.0), "S1 level %d '%s': C %.17g %.17g vs paper %.17g %.17g", l, states[s].name, C[0]*nM[l], C[1]*nM[l], pk.factor[0], pk.factor[1]);
             CHECK(close_rel(neq[0], pk.svp[0]*nM[l], 1e-10, 0.0) && close_rel(neq[1], pk.svp[1]*nM[l], 1e-10, 0.0), "S1 level %d '%s': n_eq %.17g %.17g vs paper %.17g %.17g", l, states[s].name, neq[0], neq[1], pk.svp[0]*nM[l], pk.svp[1]*nM[l]);
             if ( o.active ) {
                 if ( states[s].ocmp & 1 ) CHECK(close_rel(C[0]*nM[l], o.factor[0], 5e-2, 0.0), "S1 level %d '%s': acid C %.17g vs OASIS %.17g", l, states[s].name, C[0]*nM[l], o.factor[0]);
                 if ( states[s].ocmp & 2 ) CHECK(close_rel(C[1]*nM[l], o.factor[1], 5e-2, 0.0), "S1 level %d '%s': water C %.17g vs OASIS %.17g", l, states[s].name, C[1]*nM[l], o.factor[1]);
                 if ( states[s].ocmp & 4 ) CHECK(close_rel(neq[0], o.svp[0]*nM[l], 5e-2, 0.0) && close_rel(neq[1], o.svp[1]*nM[l], 5e-2, 0.0), "S1 level %d '%s': n_eq %.17g %.17g vs OASIS %.17g %.17g", l, states[s].name, neq[0], neq[1], o.svp[0]*nM[l], o.svp[1]*nM[l]);
-                if ( states[s].ocmp & 8 ) CHECK(close_rel(Dp, o.Dp, 5e-2, 0.0) && close_rel(v, o.v_stokes, 5e-2, 0.0), "S1 level %d '%s': Dp/v %.17g %.17g vs OASIS %.17g %.17g", l, states[s].name, Dp, v, o.Dp, o.v_stokes);
+                /* the velocity is no longer required to equal OASIS's (2026-12-21): OASIS's slip correction takes the
+                 * water's mean free path, the model's the gas's, which is shorter, so the model's droplets are never
+                 * faster (v <= 0: "not faster" is v >= OASIS's, within the 5 per cent of the comparisons above) */
+                if ( states[s].ocmp & 8 ) CHECK(close_rel(Dp, o.Dp, 5e-2, 0.0) && v >= o.v_stokes*(1.0 + 5e-2), "S1 level %d '%s': Dp %.17g vs OASIS %.17g, or v %.17g faster than OASIS %.17g", l, states[s].name, Dp, o.Dp, v, o.v_stokes);
             }
             CHECK(C[0] >= 0.0 && C[1] >= 0.0, "S1 level %d '%s': negative rate coefficient %g %g", l, states[s].name, C[0], C[1]);
             if ( pk.active ) CHECK(v <= 0.0 && Dp >= 2.0*4e-7, "S1 level %d '%s': v=%g Dp=%g", l, states[s].name, v, Dp);

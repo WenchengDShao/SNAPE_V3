@@ -744,7 +744,8 @@ static double S1_Composition( double n_H2SO4_liquid, double n_H2O_liquid, double
  * diameter (equation 6: the condensed mass, at the droplet density of its composition, shared
  * equally by the nuclei, each a sphere of radius r_s), the Stokes velocity (equations 17-18, at
  * that density), the droplet density and surface tension at the droplet composition and the
- * level's temperature (Cloud_Droplet_Density/_Surface_Tension), the acid mass fraction they
+ * level's temperature (Cloud_Droplet_Density/_Surface_Tension; the slip correction with the mean
+ * free path of the gas since 2026-12-21, the comment at Cc below), the acid mass fraction they
  * were evaluated at and the condensed mass, for the liquids (cm-3) at a level. Returns the mean
  * free path of water (equation 4), which the kernel uses again. A negative transient liquid
  * counts as zero. The nuclei profile must be > 0 at the level. n_eq and C are left at zero:
@@ -754,7 +755,7 @@ static double S1_Droplet( const CloudScheme *cl, int level, double n_H2SO4_liqui
     const double pi = S1_PI, num_den_atm = cl->nM[level], num_den_CCN_lev = cl->ccn[level];
     const double n_acid  = (n_H2SO4_liquid > 0.0) ? n_H2SO4_liquid : 0.0;
     const double n_water = (n_H2O_liquid   > 0.0) ? n_H2O_liquid   : 0.0;
-    double mass_total, dd_H2O, miu_H2O, lambda_H2O, Dp, Cc, v_stokes, x1, w_acid, rho_d, sigma_d;
+    double mass_total, dd_H2O, miu_H2O, lambda_H2O, lambda_gas, Dp, Cc, v_stokes, x1, w_acid, rho_d, sigma_d;
 
     w_acid  = S1_Composition(n_H2SO4_liquid, n_H2O_liquid, &x1);
     rho_d   = Cloud_Droplet_Density(w_acid, cl->temp[level]);
@@ -764,7 +765,17 @@ static double S1_Droplet( const CloudScheme *cl, int level, double n_H2SO4_liqui
     miu_H2O    = S1_M_CO2 / (S1_M_CO2 + S1_M_H2O);
     lambda_H2O = 1.0 / (pi * num_den_atm * dd_H2O * dd_H2O * sqrt(miu_H2O));
     Dp  = 2.0 * cbrt(3.0 * (mass_total / num_den_CCN_lev) / (4.0 * pi * rho_d) + S1_R_S * S1_R_S * S1_R_S);
-    Cc  = 1.0 + 2.0 * lambda_H2O / Dp * (1.257 + 0.4 * exp(-1.1 * Dp / (2.0 * lambda_H2O)));
+    /* The slip correction (equation 18) takes the mean free path of the gas the droplet falls
+     * through, from the viscosity of CO2: lambda = 2 eta / (p (8 M / (pi R T))^(1/2)) with p = n k T
+     * (Seinfeld & Pandis 2006, equation 9.6). The coefficients 1.257, 0.4 and 1.1 are defined with
+     * that mean free path (their equation 9.34 and Table 9.3; Davies 1945: l = eta / (0.499 rho c)).
+     * UNTIL 2026-12-21 lambda_H2O STOOD HERE, the mean free path of a water molecule in CO2
+     * (equation 4), as in the OASIS kernel the scheme was ported from: that one is the diffusion mean free path of the
+     * condensation rate (lambda = 3 D / c), about four times longer in the clouds, and with it the
+     * droplets of the upper cloud settled two to four times too fast. */
+    lambda_gas = 2.0 * cl->eta[level]
+                 / (num_den_atm * S1_KB * cl->temp[level] * sqrt(8.0 * S1_M_CO2 / (pi * S1_R_GAS * cl->temp[level])));
+    Cc  = 1.0 + 2.0 * lambda_gas / Dp * (1.257 + 0.4 * exp(-1.1 * Dp / (2.0 * lambda_gas)));
     v_stokes = -2.0 / 9.0 * (Dp / 2.0) * (Dp / 2.0) * S1_G_VENUS * rho_d * Cc / cl->eta[level]; // cm s-1, downward
     d->active          = 1;
     d->has_liquid      = ( n_acid > 0.0 || n_water > 0.0 );
