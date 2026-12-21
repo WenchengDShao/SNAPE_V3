@@ -458,14 +458,16 @@ static void paper_kernel( double T, double n_atm, double n1g, double n2g, double
     /* equations 17 and 18 */
     double eta;
     oasis_lSpline(15, (double*)T_eta, (double*)eta_tab, 1, &T, &eta);
-    /* Since 2026-12-21 the slip correction takes the mean free path of the gas, from its viscosity
-     * (Seinfeld & Pandis 2006, equation 9.6, the one their equation 9.34 is written for), not the
-     * water's of equation 4 (lam2), which the paper's equation 18 leaves open ("the mean free path")
-     * and OASIS took. Written here in its other form, lambda = 2 eta / (rho c), rho = n M / Na,
-     * c = (8 R T / (pi M))^(1/2), so that the test does not repeat the model's expression (the two
-     * differ by k Na / R = 1.0003 with the constants of Table 1: hence the tolerance of the check). */
-    const double lam_gas = 2.0*eta/((n_atm*Matm/Na)*sqrt(8.0*Rg*T/(pi*Matm)));
-    const double Cc = 1.0 + 2.0*lam_gas/Dp*(1.257 + 0.4*exp(-1.1*Dp/(2.0*lam_gas)));
+    /* Since 2026-12-21 the slip correction takes the mean free path of the gas, from its viscosity,
+     * and the coefficients measured in CO2 (Rader 1990: alpha = 1.150, alpha + beta = 1.647,
+     * gamma = 0.92, for lambda = eta / (0.491 rho c)), not the water's of equation 4 (lam2) with the
+     * coefficients of air, which the paper's equation 18 leaves open ("the mean free path") and OASIS
+     * took. Written here with rho = n M / Na and c = (8 R T / (pi M))^(1/2), so that the test does not
+     * repeat the model's expression (the two differ by k Na / R = 1.0003 with the constants of
+     * Table 1: hence the tolerance of the check). */
+    const double lam_gas = eta/(0.491*(n_atm*Matm/Na)*sqrt(8.0*Rg*T/(pi*Matm)));
+    const double Kn_d = 2.0*lam_gas/Dp;
+    const double Cc = 1.0 + Kn_d*(1.150 + (1.647 - 1.150)*exp(-0.92/Kn_d));
     o->v_stokes = -2.0/9.0*g*rho_p*Dp*Dp/(4.0*eta)*Cc;
     o->Dp = Dp;
     o->rho_d = rho_p;
