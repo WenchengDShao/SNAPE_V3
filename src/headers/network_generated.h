@@ -19,7 +19,7 @@
 
 // FNV-1a(64) of the species list || the reaction network file. initialize.c
 // re-hashes the same bytes at start-up and aborts on mismatch (stale header).
-#define SNAPE_NETWORK_HASH 0xbc70beabc636de51ULL
+#define SNAPE_NETWORK_HASH 0xaea8951b46b6640fULL
 // Per-level Jacobian nonzeros (chemistry only).
 #define NNZ_LEV 1127
 // Sanity values the includer checks against Parameters.h at compile time.

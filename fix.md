@@ -76,3 +76,67 @@ nearly the same (66 g m-2).
 
 The default run stops at "Steady state reached" after 6e5 s of model time and returns the start state to within
 1e-4 for every species above a mixing ratio of 1e-10. The section above describes the configuration with 19 ppm.
+
+## 2026-12-23: the references named for O + SO2 + M -> SO3 + M and O + COS -> SO + CO
+
+Two wrong labels in an input file, found on 2026-12-11 when the coefficients were compared with the source the file
+names, and corrected on 2026-12-23. No number changes.
+
+**What was wrong.** In `input/JPLKineticsNeutralChem/Nominal-network.txt`, reaction 667 (line 346) read
+
+    667  [ O + SO2 + M -> SO3 + M ]  6.56E-38  2.000  -0.0  4.83E-18  1.800  -0.0  Atkinson et al. (2004)
+
+that is k0 = 6.56e-38 T^2 cm6 s-1 and kinf = 4.83e-18 T^1.8 cm3 s-1, joined by the LINDEMANN row of
+`special_reactions.txt`. This is not the coefficient of Atkinson et al. (2004). Their evaluation prefers
+k0 = 4.0e-32 exp(-1000/T) [N2] cm6 s-1 at 200 to 400 K (1.4e-33 at 298 K), from measurements at 299 to 400 K, and
+gives no high-pressure limit. The network's low-pressure limit has another form (a power of T, no barrier) and is
+4.2 times that value at 298 K and 5.9 to 6.5 times at 233 to 244 K, the temperatures of 64 to 70 km.
+
+**What the coefficient agrees with.** Both exponents are those of the JPL recommendation (Burkholder et al. 2020,
+Table 2-1): k0 = 1.8e-33 (T/298)^2 and kinf = 4.1e-14 (T/298)^1.8, a fit to the measurements of Naidoo et al.
+(2005) in argon at 290 to 840 K. The network's values are 3.24 (k0) and 3.35 (kinf) times these, at every
+temperature. Where the two factors come from is not recorded in the repository. They are particular to this
+reaction: the three-body rows that name Burkholder et al. (2020) and were checked (O + NO + M, OH + NO + M,
+OH + OH + M) carry the JPL values unchanged. Zhang et al. (2012, reaction R258) multiply the expression of Atkinson
+et al. by 3.3 for CO2 as the third body. That a factor of this kind was applied here to the JPL values is inferred,
+not documented. Two things support it. Both factors are 3.3 to within 2 per cent. And Atkinson et al. (2004) is the
+reference that the table of Zhang et al. (2012) gives for this reaction (R258) and for O + OCS (R301), so both lines
+appear to have kept the label of an entry whose numbers were replaced later. The JPL form also has the broadening
+factor 0.6^x, which the LINDEMANN row does not apply.
+
+**A second label of the same kind.** Reaction 223 (line 120), `O + COS -> SO + CO`, 2.10e-11 exp(-2200/T), named
+Atkinson et al. (2004) as well. The evaluation prefers 1.6e-11 exp(-2150/T) at 230 to 500 K. The network's
+coefficient is the JPL recommendation (Burkholder et al. 2020, Table 1I), which is 6 to 11 per cent larger at 233 to
+298 K. The third reaction with this label, 553 `SO + O2 -> SO2 + O`, 1.60e-13 exp(-2280/T), agrees with the
+evaluation (the JPL recommendation is the same).
+
+**Effect.** None on any result. The model reads the numbers of a reaction line and not its reference, so every run
+used the coefficients above. What was wrong is what the file told a reader about their origin. The labels were in
+the file since it entered the repository (commit `cea0ffc`) and are in every commit up to `0657ed3`.
+
+**The correction.** The network file now names
+
+    223  O + COS -> SO + CO        Burkholder et al. (2020)
+    667  O + SO2 + M -> SO3 + M    Burkholder et al. (2020) x 3.3 (see fix.md)
+
+Reaction 553 keeps Atkinson et al. (2004). The label of reaction 667 states what the numbers are, the JPL values
+times about 3.3, and not why. The start-up check compares a hash of the bytes of the species list and of the
+network file with `SNAPE_NETWORK_HASH`, so `src/headers/network_generated.h` carries the new hash. It is the header
+that `make` generates from the corrected file, and the kernels in it are unchanged. A binary built before this
+change refuses the corrected file: run `make` again. The default run gives the same output files as before, byte
+for byte, and `make test` passes.
+
+**Sources.**
+
+- Atkinson R., Baulch D. L., Cox R. A., Crowley J. N., Hampson R. F., Hynes R. G., Jenkin M. E., Rossi M. J.,
+  Troe J., 2004, Atmos. Chem. Phys., 4, 1461, https://doi.org/10.5194/acp-4-1461-2004: the summary of preferred
+  values, reactions 76 and 77 (p. 1465) and 116 (p. 1466), and the data sheet of O + SO2 + M (p. 1626), which rests
+  on Atkinson and Pitts (1978), gives the relative efficiencies of N2, Ar and SO2 (1.0 : 0.77 : 6.9) and has no
+  entry for CO2.
+- Burkholder J. B. et al., 2020, Chemical Kinetics and Photochemical Data for Use in Atmospheric Studies,
+  Evaluation No. 19, JPL Publication 19-5: Table 2-1 with note I3 for O + SO2 + M, Table 1I for O + OCS (note I4)
+  and SO + O2 (note I75).
+- Zhang X., Liang M. C., Mills F. P., Belyaev D. A., Yung Y. L., 2012, Icarus, 217, 714,
+  https://doi.org/10.1016/j.icarus.2011.06.016: reaction R258, 1.32e-31 exp(-1000/T), and reaction R301,
+  1.60e-11 exp(-2150/T), both with Atkinson et al. (2004) as their reference; the note of the table on the factor
+  3.3 for CO2 as the third body (R247, R258, R259).
