@@ -69,10 +69,9 @@ Not a correction of the code: the shipped configuration changed, to that of the 
 - Two comments of `config.ini` that named the value follow. No key and no source file changes, so `make` builds
   the same binary as before.
 
-With either value the cloud top is poor in SO2 (0.10 ppm at 70 km with 18 ppm, 0.21 ppm with 19 ppm), and 19 ppm
-is the largest value for which it is. With 18 ppm the water vapour above the clouds is closer to the observations:
-2.2 ppm at 70 km and 0.8 ppm at 90 km, instead of 1.1 and 0.16 ppm, where about 1 ppm is observed. The cloud is
-nearly the same (66 g m-2).
+With either value the cloud top is poor in SO2 (0.10 ppm at 70 km with 18 ppm, 0.21 ppm with 19 ppm). With 18 ppm
+the water vapour above the clouds is closer to the observations: 2.2 ppm at 70 km and 0.8 ppm at 90 km, instead of
+1.1 and 0.16 ppm, where about 1 ppm is observed. The cloud is nearly the same (66 g m-2).
 
 The default run stops at "Steady state reached" after 6e5 s of model time and returns the start state to within
 1e-4 for every species above a mixing ratio of 1e-10. The section above describes the configuration with 19 ppm.
